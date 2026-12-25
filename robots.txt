@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portafolio-civil-jose-morales.vercel.app/sitemap.xml
