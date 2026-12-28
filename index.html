@@ -5784,42 +5784,51 @@ html body #trayectoria .line li.step .exp-less:hover{background:rgba(37,99,235,.
 html body #trayectoria .line li.step .exp-less:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
 html body #trayectoria .line li.step .exp-less svg{width:14px;height:14px}
 html body #trayectoria .line li.step .entry.exp-card .dim{display:none!important}
-/* Mobile: alternating left/right zigzag along center spine; full-width when expanded */
+/* Mobile: alternating left/right zigzag strictly within each half of the center spine (even when expanded) */
 @media (max-width:860px){
   html body #trayectoria{padding-left:10px!important;padding-right:10px!important;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
   html body #trayectoria .line{margin-top:42px!important;padding:12px 0 24px!important}
   html body #trayectoria .line .spine{left:50%!important;transform:translateX(-50%)!important}
-  html body #trayectoria .line li.step .node{left:50%!important;top:30px!important;translate:-50% 0!important;width:13px!important;height:13px!important;transition:opacity .25s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease,scale .35s cubic-bezier(.22,1,.36,1)}
-  html body #trayectoria .line li.step.exp-open .node{opacity:0!important}
+  html body #trayectoria .line li.step .node{left:50%!important;top:30px!important;translate:-50% 0!important;width:13px!important;height:13px!important}
   html body #trayectoria .line li.step{justify-content:flex-start!important;align-items:flex-start!important;min-height:0!important;padding:10px 0!important;translate:-24px 16px!important}
   html body #trayectoria .line li.step.right{justify-content:flex-end!important;translate:24px 16px!important}
   html body #trayectoria .line li.step.exp-in{translate:0 0!important}
-  html body #trayectoria .line li.step .entry.exp-card{width:calc(50% - 14px)!important;padding:0!important;border-radius:14px!important;transition:width .34s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .32s ease,background .3s ease!important}
-  html body #trayectoria .line li.step.exp-open .entry.exp-card{width:100%!important;z-index:6!important;border-radius:16px!important}
+  html body #trayectoria .line li.step .entry.exp-card{width:calc(50% - 14px)!important;padding:0!important;border-radius:14px!important;box-sizing:border-box!important}
   html body #trayectoria .line li.step .exp-toggle{padding:13px 10px 12px!important;gap:5px!important}
   html body #trayectoria .line li.step.left .exp-toggle{align-items:flex-end!important;text-align:right!important}
   html body #trayectoria .line li.step.right .exp-toggle{align-items:flex-start!important;text-align:left!important}
-  html body #trayectoria .line li.step .exp-top{flex-direction:column!important;gap:4px!important}
-  html body #trayectoria .line li.step.left .exp-top{align-items:flex-end!important;flex-direction:column-reverse!important}
-  html body #trayectoria .line li.step.right .exp-top{align-items:flex-start!important;flex-direction:column-reverse!important}
+  html body #trayectoria .line li.step .exp-top{flex-direction:column-reverse!important;gap:4px!important}
+  html body #trayectoria .line li.step.left .exp-top{align-items:flex-end!important}
+  html body #trayectoria .line li.step.right .exp-top{align-items:flex-start!important}
   html body #trayectoria .line li.step .exp-card time{font-size:clamp(1.02rem,4.6vw,1.25rem)!important;white-space:nowrap!important}
   html body #trayectoria .line li.step .exp-level{font-size:9.5px!important;padding:2px 7px!important;letter-spacing:.06em!important}
   html body #trayectoria .line li.step .exp-card h3{font-size:clamp(.73rem,3.3vw,.9rem)!important;line-height:1.22!important;letter-spacing:0!important;hyphens:none!important;word-break:normal!important;overflow-wrap:break-word!important}
-  html body #trayectoria .line li.step .exp-role{font-size:clamp(.76rem,3.2vw,.88rem)!important;line-height:1.32!important;hyphens:none!important;word-break:normal!important;overflow-wrap:break-word!important}
-  html body #trayectoria .line li.step .exp-cta{margin-top:6px!important;padding:5px 9px!important;font-size:11px!important;gap:4px!important}
-  html body #trayectoria .line li.step .exp-chev{width:13px!important;height:13px!important}
-  /* Spacious expanded card on mobile */
-  html body #trayectoria .line li.step.exp-open .exp-toggle{padding:18px 18px 14px!important;align-items:flex-start!important;text-align:left!important;gap:7px!important}
-  html body #trayectoria .line li.step.exp-open .exp-top{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;width:100%!important}
-  html body #trayectoria .line li.step.exp-open .exp-card time{font-size:1.35rem!important}
-  html body #trayectoria .line li.step.exp-open .exp-level{font-size:11px!important;padding:3px 9px!important}
-  html body #trayectoria .line li.step.exp-open .exp-card h3{font-size:1.08rem!important;line-height:1.25!important}
-  html body #trayectoria .line li.step.exp-open .exp-role{font-size:.94rem!important;line-height:1.42!important}
-  html body #trayectoria .line li.step.exp-open .exp-cta{padding:6px 12px!important;font-size:12px!important}
-  html body #trayectoria .line li.step .exp-body{padding:0 18px 18px!important}
-  html body #trayectoria .line li.step .exp-list li{font-size:14px!important;line-height:1.48!important}
-  html body #trayectoria .line li.step .exp-featured{padding:16px!important}
-  html body #trayectoria .line li.step .exp-budget-num{font-size:1.4rem!important}
+  html body #trayectoria .line li.step .exp-role{font-size:clamp(.75rem,3.1vw,.86rem)!important;line-height:1.32!important;hyphens:none!important;word-break:normal!important;overflow-wrap:break-word!important}
+  html body #trayectoria .line li.step .exp-cta{margin-top:6px!important;padding:5px 9px!important;font-size:10.5px!important;gap:4px!important}
+  html body #trayectoria .line li.step .exp-chev{width:12px!important;height:12px!important}
+  /* Compact expanded body strictly inside its own half-column */
+  html body #trayectoria .line li.step .exp-body{padding:0 10px 12px!important;gap:10px!important}
+  html body #trayectoria .line li.step .exp-body-label{margin:10px 0 0!important;font-size:9.5px!important;letter-spacing:.08em!important}
+  html body #trayectoria .line li.step .exp-list{gap:6px!important}
+  html body #trayectoria .line li.step .exp-list li{padding-left:13px!important;font-size:clamp(11px,3.1vw,12.5px)!important;line-height:1.36!important;hyphens:none!important;word-break:normal!important;overflow-wrap:break-word!important}
+  html body #trayectoria .line li.step .exp-list li::before{left:1px!important;top:.48em!important;width:5px!important;height:5px!important}
+  html body #trayectoria .line li.step .exp-proj{padding:9px 8px!important;gap:7px!important;flex-direction:column!important;align-items:flex-start!important}
+  html body #trayectoria .line li.step .exp-proj-icon{width:24px!important;height:24px!important;border-radius:7px!important}
+  html body #trayectoria .line li.step .exp-proj-icon svg{width:14px!important;height:14px!important}
+  html body #trayectoria .line li.step .exp-proj-kicker{font-size:9px!important}
+  html body #trayectoria .line li.step .exp-proj-name{font-size:11.5px!important;line-height:1.25!important}
+  html body #trayectoria .line li.step .exp-featured{padding:10px 8px!important;gap:6px!important;border-radius:10px!important}
+  html body #trayectoria .line li.step .exp-feat-badge{padding:3px 7px!important;font-size:8.5px!important;letter-spacing:.05em!important;gap:4px!important}
+  html body #trayectoria .line li.step .exp-feat-badge svg{width:10px!important;height:10px!important}
+  html body #trayectoria .line li.step .exp-feat-title{font-size:clamp(11.5px,3.2vw,13.5px)!important;line-height:1.2!important;letter-spacing:0!important}
+  html body #trayectoria .line li.step .exp-feat-desc{font-size:11px!important;line-height:1.3!important}
+  html body #trayectoria .line li.step .exp-budget{padding-top:7px!important;gap:2px!important}
+  html body #trayectoria .line li.step .exp-budget-label{font-size:8.5px!important;letter-spacing:.07em!important}
+  html body #trayectoria .line li.step .exp-budget-num{font-size:clamp(11px,3.1vw,14px)!important;letter-spacing:-.025em!important;white-space:nowrap!important}
+  html body #trayectoria .line li.step .exp-footer{padding-top:2px!important}
+  html body #trayectoria .line li.step .exp-footer.no-list{padding-top:10px!important}
+  html body #trayectoria .line li.step .exp-less{padding:5px 10px!important;font-size:10.5px!important;gap:4px!important}
+  html body #trayectoria .line li.step .exp-less svg{width:11px!important;height:11px!important}
 }
 @media (prefers-reduced-motion:reduce){
   html body #trayectoria .line li.step,
