@@ -5598,5 +5598,133 @@ set(lang)})();
   if(document.readyState==='complete')setTimeout(montar,300);else addEventListener('load',function(){setTimeout(montar,300)});
 })();
 </script>
+<style>
+.carta-extra{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:500 14px/1.4 system-ui,-apple-system,sans-serif;color:#c3d4ff}
+.carta-extra .carta-note{opacity:.9}
+.carta-extra .carta-link{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid rgba(147,197,253,.55);background:rgba(29,78,216,.24);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,filter .2s}
+.carta-extra .carta-link:hover{background:rgba(37,99,235,.42);border-color:#bfdbfe;filter:brightness(1.1)}
+.carta-extra .carta-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.carta-extra .carta-link svg{width:16px;height:16px;flex:none}
+@media (min-width:861px){
+  .carta-extra{font-size:min(1.05vw,1.9vh,16px)}
+  .carta-extra .carta-link{padding:8px 16px}
+}
+@media (max-width:860px){
+  .hero .carta-extra{justify-content:center;text-align:center}
+}
+#dl-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:300;display:flex;align-items:center;gap:12px;max-width:min(92vw,520px);padding:12px 16px;border-radius:14px;border:1px solid rgba(147,197,253,.65);background:rgba(7,16,34,.96);color:#fff;font:500 14px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#dl-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#dl-toast a{color:#93c5fd;font-weight:700;text-decoration:underline;white-space:nowrap}
+#dl-toast a:hover{color:#fff}
+#dl-toast button{background:0 0;border:0;color:#c3d4ff;font-size:20px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:6px;flex:none}
+#dl-toast button:hover{color:#fff;background:rgba(255,255,255,.1)}
+@media (max-width:860px){
+  #dl-toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  #dl-toast{transition:none}
+}
+</style>
+<script>
+(function(){
+  var CARTA_URL='/Carta-de-Motivacion-Jose-Francisco-Morales.pdf';
+  var CARTA_FILE='Carta-de-Motivacion-Jose-Francisco-Morales.pdf';
+  var SVG_DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9.5 15.5 2.5 2.5 2.5-2.5"/></svg>';
+  var dlTimer=null,hideTimer=null,toastEl=null;
+
+  function esEn(){return (document.documentElement.lang||'').indexOf('en')===0}
+
+  function descargarCarta(){
+    var link=document.createElement('a');
+    link.href=CARTA_URL;
+    link.download=CARTA_FILE;
+    link.style.display='none';
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(function(){if(link.parentNode)link.parentNode.removeChild(link)},250);
+  }
+
+  function asegurarToast(){
+    if(toastEl)return toastEl;
+    var el=document.createElement('div');
+    el.id='dl-toast';
+    el.setAttribute('role','status');
+    el.setAttribute('aria-live','polite');
+    el.innerHTML='<span class="dl-msg"></span><a class="dl-fallback" href="'+CARTA_URL+'" download="'+CARTA_FILE+'"></a><button type="button" aria-label="Cerrar">&times;</button>';
+    el.querySelector('button').addEventListener('click',function(){
+      clearTimeout(hideTimer);
+      el.classList.remove('show');
+    });
+    document.body.appendChild(el);
+    toastEl=el;
+    actualizarIdioma();
+    return el;
+  }
+
+  function mostrarToast(){
+    var el=asegurarToast();
+    actualizarIdioma();
+    el.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(function(){el.classList.remove('show')},10000);
+  }
+
+  function actualizarIdioma(){
+    var en=esEn();
+    document.querySelectorAll('.carta-extra').forEach(function(box){
+      var note=box.querySelector('.carta-note');
+      var txt=box.querySelector('.carta-link-text');
+      var n=en?'Downloading the CV also downloads the letter.':'Al descargar el CV también se descarga la carta.';
+      var t=en?'Motivation letter (PDF)':'Carta de motivación (PDF)';
+      if(note&&note.textContent!==n)note.textContent=n;
+      if(txt&&txt.textContent!==t)txt.textContent=t;
+    });
+    if(toastEl){
+      var msg=toastEl.querySelector('.dl-msg');
+      var fb=toastEl.querySelector('.dl-fallback');
+      var btn=toastEl.querySelector('button');
+      var m=en?'Downloading CV and Motivation Letter…':'Descargando Hoja de Vida y Carta de Motivación…';
+      var f=en?'Download letter':'Descargar carta';
+      var b=en?'Close':'Cerrar';
+      if(msg&&msg.textContent!==m)msg.textContent=m;
+      if(fb&&fb.textContent!==f)fb.textContent=f;
+      if(btn&&btn.getAttribute('aria-label')!==b)btn.setAttribute('aria-label',b);
+    }
+  }
+
+  function insertarExtras(){
+    var ok=true;
+    ['#inicio .actions','#contacto .actions'].forEach(function(sel){
+      var actions=document.querySelector(sel);
+      if(!actions){ok=false;return}
+      var next=actions.nextElementSibling;
+      if(next&&next.classList&&next.classList.contains('carta-extra'))return;
+      var box=document.createElement('div');
+      box.className='carta-extra';
+      box.innerHTML='<span class="carta-note"></span><a class="carta-link" href="'+CARTA_URL+'" download="'+CARTA_FILE+'">'+SVG_DOC+'<span class="carta-link-text"></span></a>';
+      actions.parentNode.insertBefore(box,actions.nextSibling);
+    });
+    actualizarIdioma();
+    return ok;
+  }
+
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href*="CV-Jose-Francisco-Morales.pdf"]');
+    if(!a)return;
+    clearTimeout(dlTimer);
+    dlTimer=setTimeout(descargarCarta,500);
+    mostrarToast();
+  });
+
+  var intentos=0;
+  function iniciar(){
+    if(!insertarExtras()&&intentos++<20)setTimeout(iniciar,250);
+  }
+  if(document.readyState==='complete')setTimeout(iniciar,350);
+  else addEventListener('load',function(){setTimeout(iniciar,350)});
+
+  new MutationObserver(actualizarIdioma).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body>
 </html>
