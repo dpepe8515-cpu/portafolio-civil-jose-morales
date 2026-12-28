@@ -5516,15 +5516,7 @@ html body .line .dim b{left:0!important;right:0!important}
 }
 </style>
 <script>
-(function(){
-  var t=setInterval(function(){
-    var pasos=document.querySelectorAll('.line li.step');
-    if(!pasos.length||!window.IntersectionObserver)return;
-    clearInterval(t);
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('oculto',!e.isIntersecting)})},{rootMargin:'0px 0px -4% 0px'});
-    pasos.forEach(function(li){li.classList.add('aparece','oculto');io.observe(li)});
-  },300);
-})();
+/* li.step observer upgraded below */
 </script>
 <style>.li-card{display:block;position:relative;overflow:hidden;max-width:300px;margin:36px auto 48px;padding:8px;border-radius:22px;background:#fff;cursor:pointer;
 border:2px solid #5b88e2;box-shadow:0 0 0 6px rgba(91,136,226,.18),0 22px 44px rgba(0,0,0,.55),0 0 36px rgba(61,116,224,.45);transition:transform .25s,box-shadow .25s}
@@ -5549,7 +5541,7 @@ function split(sr){var box=sr.nextElementSibling;if(!box)return;var w=box.queryS
 var busy;
 function apply(){busy=0;
  var walker=document.createTreeWalker(document.body,4),n;
- while((n=walker.nextNode())){var p=n.parentElement;if(p.closest('script,style,.lang,.word,h1 [aria-hidden]'))continue;
+ while((n=walker.nextNode())){var p=n.parentElement;if(p.closest('script,style,.lang,.word,h1 [aria-hidden],.exp-card'))continue;
   if(p.matches('.sr')&&p.nextElementSibling&&p.nextElementSibling.querySelector('.word'))continue;
   keep(n,'t',n.data,function(v){n.data=v})}
  document.querySelectorAll('[aria-label],[alt],[title]').forEach(function(e){if(e.closest('.lang'))return;A.forEach(function(a){var c=e.getAttribute(a);if(c)keep(e,a,c,function(v){e.setAttribute(a,v)})})});
@@ -5724,6 +5716,495 @@ set(lang)})();
   else addEventListener('load',function(){setTimeout(iniciar,350)});
 
   new MutationObserver(actualizarIdioma).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+<style>
+/* Interactive Experience Timeline */
+#trayectoria{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html body #trayectoria .line{margin-top:8vh;padding:24px 0 32px;position:relative;perspective:1100px;overflow-x:clip}
+html body #trayectoria .line .spine{width:2px;background:linear-gradient(180deg,rgba(95,147,255,.12),rgba(95,147,255,.32) 8%,rgba(95,147,255,.32) 92%,rgba(95,147,255,.12));left:50%;transform:translateX(-50%);border-radius:99px}
+html body #trayectoria .line .spine i{inset:0 -1px;background:linear-gradient(180deg,#3b82f6 0%,#60a5fa 65%,#bae6fd 100%);box-shadow:0 0 18px rgba(59,130,246,.85),0 0 36px rgba(96,165,250,.45);border-radius:99px}
+html body #trayectoria .line li.step{min-height:0!important;padding:28px 0!important;align-items:center;display:flex;position:relative;opacity:0;translate:-42px 24px;transition:opacity .55s cubic-bezier(.22,1,.36,1),translate .6s cubic-bezier(.22,1,.36,1)!important}
+html body #trayectoria .line li.step.right{justify-content:flex-end;translate:42px 24px}
+html body #trayectoria .line li.step.exp-in{opacity:1;translate:0 0}
+html body #trayectoria .line li.step .node{width:16px;height:16px;top:50%;left:50%;translate:-50% -50%;rotate:45deg;background:#07142b;border:2px solid rgba(143,180,255,.72);box-shadow:0 0 0 5px rgba(5,11,22,.82);transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,scale .35s cubic-bezier(.22,1,.36,1);z-index:3}
+html body #trayectoria .line li.step.exp-lit .node,
+html body #trayectoria .line li.step.exp-open .node{background:#60a5fa;border-color:#eff6ff;box-shadow:0 0 0 5px rgba(37,99,235,.22),0 0 18px rgba(96,165,250,.95),0 0 36px rgba(37,99,235,.65);scale:1.22}
+html body #trayectoria .line li.step .entry.exp-card{width:calc(50% - 48px)!important;padding:0!important;border-radius:18px;border:1px solid rgba(120,168,255,.28);border-top:2px solid rgba(120,175,255,.68);background:linear-gradient(145deg,rgba(12,27,56,.86),rgba(5,12,26,.9));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 50px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .28s ease,box-shadow .32s ease,translate .28s cubic-bezier(.22,1,.36,1),background .3s ease;overflow:hidden;box-sizing:border-box;text-align:left!important;position:relative;z-index:2}
+html body #trayectoria .line li.step.exp-open .entry.exp-card{border-color:rgba(147,197,253,.62);border-top-color:#93c5fd;background:linear-gradient(145deg,rgba(14,33,70,.93),rgba(6,14,32,.95));box-shadow:0 28px 64px -24px rgba(0,0,0,.92),0 0 32px -12px rgba(59,130,246,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+@media (hover:hover){
+  html body #trayectoria .line li.step .entry.exp-card:hover{border-color:rgba(147,197,253,.65);box-shadow:0 26px 56px -22px rgba(0,0,0,.9),0 0 28px -10px rgba(37,99,235,.55),inset 0 1px 0 rgba(255,255,255,.12);translate:0 -3px}
+}
+html body #trayectoria .line li.step .exp-toggle{appearance:none;-webkit-appearance:none;width:100%;margin:0;padding:20px 24px 16px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left;position:relative;-webkit-tap-highlight-color:transparent}
+html body #trayectoria .line li.step.left .exp-toggle{align-items:flex-end;text-align:right}
+html body #trayectoria .line li.step.right .exp-toggle{align-items:flex-start;text-align:left}
+html body #trayectoria .line li.step .exp-toggle:focus-visible{outline:3px solid #93c5fd;outline-offset:-3px;border-radius:16px}
+html body #trayectoria .line li.step .exp-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html body #trayectoria .line li.step.left .exp-top{flex-direction:row-reverse}
+html body #trayectoria .line li.step .exp-card time{font-size:clamp(1.55rem,2.7vw,2.45rem)!important;font-weight:700!important;font-stretch:110%;letter-spacing:-.02em;color:#7db3ff;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap;display:inline-block}
+html body #trayectoria .line li.step .exp-level{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a5c4f7;background:rgba(37,99,235,.18);border:1px solid rgba(143,180,255,.32);padding:4px 10px;border-radius:999px;white-space:nowrap}
+html body #trayectoria .line li.step .exp-card h3{margin:4px 0 0!important;font-size:clamp(1.2rem,1.85vw,1.65rem)!important;font-weight:800;line-height:1.2;color:#f8fbff;letter-spacing:.01em;text-transform:uppercase;overflow-wrap:break-word;hyphens:none}
+html body #trayectoria .line li.step .exp-role{margin:2px 0 0!important;font-size:clamp(.98rem,1.2vw,1.18rem)!important;font-weight:500;line-height:1.4;color:#d6e4fa;overflow-wrap:break-word;hyphens:none}
+html body #trayectoria .line li.step .exp-cta{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(37,99,235,.22);border:1px solid rgba(143,180,255,.42);color:#e6f0ff;font-size:13px;font-weight:600;letter-spacing:.02em;transition:background .25s ease,border-color .25s ease}
+html body #trayectoria .line li.step .entry.exp-card:hover .exp-cta{background:rgba(37,99,235,.38);border-color:#93c5fd}
+html body #trayectoria .line li.step.exp-open .exp-cta{opacity:.78;background:rgba(30,58,138,.28)}
+html body #trayectoria .line li.step .exp-chev{width:15px;height:15px;flex:none;transition:rotate .34s cubic-bezier(.22,1,.36,1)}
+html body #trayectoria .line li.step.exp-open .exp-chev{rotate:180deg}
+/* Smooth CSS Grid height expansion */
+html body #trayectoria .line li.step .exp-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+html body #trayectoria .line li.step.exp-open .exp-panel{grid-template-rows:1fr;opacity:1}
+html body #trayectoria .line li.step .exp-panel-inner{overflow:hidden}
+html body #trayectoria .line li.step .exp-body{padding:0 26px 22px;border-top:1px solid rgba(143,180,255,.18);text-align:left!important;display:flex;flex-direction:column;gap:13px}
+html body #trayectoria .line li.step .exp-body-label{margin:16px 0 0!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:.11em!important;text-transform:uppercase!important;color:#8db6f8!important}
+html body #trayectoria .line li.step .exp-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+html body #trayectoria .line li.step .exp-list li{position:relative;padding-left:20px;font-size:15px;line-height:1.5;color:#e3ecfa;overflow-wrap:break-word;hyphens:none}
+html body #trayectoria .line li.step .exp-list li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;background:#60a5fa;rotate:45deg;box-shadow:0 0 8px rgba(96,165,250,.85)}
+/* Standard highlighted project (AVS Suzuki-SEDEMI) */
+html body #trayectoria .line li.step .exp-proj{padding:14px 16px;border-radius:12px;background:rgba(29,78,216,.18);border:1px solid rgba(125,179,255,.36);display:flex;align-items:center;gap:12px}
+html body #trayectoria .line li.step .exp-proj-icon{width:34px;height:34px;border-radius:9px;background:rgba(59,130,246,.22);border:1px solid rgba(147,197,253,.4);display:grid;place-items:center;color:#93c5fd;flex:none}
+html body #trayectoria .line li.step .exp-proj-icon svg{width:18px;height:18px}
+html body #trayectoria .line li.step .exp-proj-meta{display:flex;flex-direction:column;gap:2px}
+html body #trayectoria .line li.step .exp-proj-kicker{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#93c5fd}
+html body #trayectoria .line li.step .exp-proj-name{font-size:15px;font-weight:700;color:#fff;line-height:1.3}
+/* Featured flagship project (Multicines Mall del Río) */
+html body #trayectoria .line li.step .exp-featured{position:relative;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,rgba(29,78,216,.34) 0%,rgba(14,116,144,.22) 100%);border:1px solid rgba(147,197,253,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 32px -14px rgba(37,99,235,.65);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+html body #trayectoria .line li.step .exp-featured::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#60a5fa,#38bdf8,#93c5fd)}
+html body #trayectoria .line li.step .exp-feat-badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 11px;border-radius:999px;background:rgba(56,189,248,.2);border:1px solid rgba(125,211,252,.58);color:#e0f2fe;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+html body #trayectoria .line li.step .exp-feat-badge svg{width:13px;height:13px;flex:none}
+html body #trayectoria .line li.step .exp-feat-title{margin:0;font-size:clamp(1.08rem,1.45vw,1.32rem);font-weight:800;letter-spacing:.02em;color:#fff;line-height:1.25}
+html body #trayectoria .line li.step .exp-feat-desc{margin:0!important;font-size:15px!important;color:#dbeafe!important;line-height:1.45!important}
+html body #trayectoria .line li.step .exp-budget{margin-top:4px;padding-top:12px;border-top:1px solid rgba(147,197,253,.28);display:flex;flex-direction:column;gap:3px}
+html body #trayectoria .line li.step .exp-budget-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#bae6fd}
+html body #trayectoria .line li.step .exp-budget-num{font-size:clamp(1.38rem,2.35vw,2.05rem);font-weight:800;font-stretch:110%;font-variant-numeric:tabular-nums;letter-spacing:-.015em;line-height:1.1;color:#fff;text-shadow:0 0 22px rgba(56,189,248,.48)}
+/* Footer "Ver menos" button */
+html body #trayectoria .line li.step .exp-footer{display:flex;justify-content:flex-start;padding-top:4px}
+html body #trayectoria .line li.step .exp-footer.no-list{padding-top:16px}
+html body #trayectoria .line li.step .exp-less{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;border:1px solid rgba(147,197,253,.52);background:rgba(15,35,74,.75);color:#eff6ff;font:600 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+html body #trayectoria .line li.step .exp-less:hover{background:rgba(37,99,235,.38);border-color:#bfdbfe}
+html body #trayectoria .line li.step .exp-less:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+html body #trayectoria .line li.step .exp-less svg{width:14px;height:14px}
+html body #trayectoria .line li.step .entry.exp-card .dim{display:none!important}
+/* Mobile: clean spacious single-column timeline right of the glowing spine */
+@media (max-width:860px){
+  html body #trayectoria{padding-left:14px!important;padding-right:14px!important;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+  html body #trayectoria .line{margin-top:44px!important;padding:12px 0 24px!important}
+  html body #trayectoria .line .spine{left:14px!important;transform:none!important}
+  html body #trayectoria .line li.step .node{left:15px!important;top:38px!important;translate:-50% 0!important;width:14px!important;height:14px!important}
+  html body #trayectoria .line li.step,
+  html body #trayectoria .line li.step.right{justify-content:flex-end!important;align-items:flex-start!important;min-height:0!important;padding:14px 0!important;translate:0 22px!important}
+  html body #trayectoria .line li.step.exp-in{translate:0 0!important}
+  html body #trayectoria .line li.step .entry.exp-card{width:calc(100% - 36px)!important;padding:0!important;border-radius:16px!important}
+  html body #trayectoria .line li.step .exp-toggle,
+  html body #trayectoria .line li.step.left .exp-toggle,
+  html body #trayectoria .line li.step.right .exp-toggle{padding:18px 18px 16px!important;align-items:flex-start!important;text-align:left!important}
+  html body #trayectoria .line li.step.left .exp-top{flex-direction:row!important}
+  html body #trayectoria .line li.step .exp-card time{font-size:1.35rem!important;white-space:nowrap!important}
+  html body #trayectoria .line li.step .exp-level{font-size:11px!important;padding:3px 9px!important}
+  html body #trayectoria .line li.step .exp-card h3{font-size:1.08rem!important;line-height:1.25!important;hyphens:none!important;word-break:normal!important}
+  html body #trayectoria .line li.step .exp-role{font-size:.94rem!important;line-height:1.42!important;hyphens:none!important;word-break:normal!important}
+  html body #trayectoria .line li.step .exp-body{padding:0 18px 18px!important}
+  html body #trayectoria .line li.step .exp-list li{font-size:14px!important;line-height:1.48!important}
+  html body #trayectoria .line li.step .exp-featured{padding:16px!important}
+  html body #trayectoria .line li.step .exp-budget-num{font-size:1.42rem!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body #trayectoria .line li.step,
+  html body #trayectoria .line li.step .node,
+  html body #trayectoria .line li.step .entry.exp-card,
+  html body #trayectoria .line li.step .exp-panel,
+  html body #trayectoria .line li.step .exp-chev{transition:none!important;opacity:1!important;translate:0 0!important}
+}
+</style>
+<script>
+(function(){
+  var EXPERIENCIAS_DATA=[
+    {
+      id:'granfinpac',
+      periodo:'2016–2017',
+      nivelEs:'Planta baja',
+      nivelEn:'Ground floor',
+      empresaEs:'GRANFINPAC GRUPO PAPELERO',
+      empresaEn:'GRANFINPAC GRUPO PAPELERO',
+      cargoEs:'Obrero de planta',
+      cargoEn:'Plant worker',
+      respEs:[],
+      respEn:[]
+    },
+    {
+      id:'mtop',
+      periodo:'2017–2018',
+      nivelEs:'Nivel 1',
+      nivelEn:'Level 1',
+      empresaEs:'MINISTERIO DE TRANSPORTE Y OBRAS PÚBLICAS',
+      empresaEn:'MINISTRY OF TRANSPORT AND PUBLIC WORKS',
+      cargoEs:'Prácticas preprofesionales en diseño vial',
+      cargoEn:'Pre-professional internship in road design',
+      respEs:[
+        'Participación en actividades del área de diseño vial.',
+        'Asistencia técnica durante las prácticas.',
+        '240 horas certificadas.'
+      ],
+      respEn:[
+        'Participation in road design department activities.',
+        'Technical assistance during the internship.',
+        '240 certified hours.'
+      ]
+    },
+    {
+      id:'conbaquerizo',
+      periodo:'2019–2021',
+      nivelEs:'Nivel 2',
+      nivelEn:'Level 2',
+      empresaEs:'CONBAQUERIZO',
+      empresaEn:'CONBAQUERIZO',
+      cargoEs:'Residente de Obras y Acabados',
+      cargoEn:'Site & Finishes Resident Engineer',
+      respEs:[
+        'Supervisión de obra civil y acabados.',
+        'Control de calidad.',
+        'Coordinación de cuadrillas.'
+      ],
+      respEn:[
+        'Supervision of civil works and finishes.',
+        'Quality control.',
+        'Work crew coordination.'
+      ]
+    },
+    {
+      id:'pmj',
+      periodo:'2021–2022',
+      nivelEs:'Nivel 3',
+      nivelEn:'Level 3',
+      empresaEs:'PMJ ARQUITECTOS',
+      empresaEn:'PMJ ARQUITECTOS',
+      cargoEs:'Planillas – Residente de Obras',
+      cargoEn:'Progress Billing – Site Resident Engineer',
+      respEs:[
+        'Planillaje técnico.',
+        'Administración de proyectos arquitectónicos.',
+        'Liquidaciones.',
+        'Verificación de trabajos ejecutados.'
+      ],
+      respEn:[
+        'Technical progress billing.',
+        'Administration of architectural projects.',
+        'Final settlements and close-outs.',
+        'Verification of completed works.'
+      ],
+      featured:{
+        badgeEs:'Proyecto destacado',
+        badgeEn:'Featured project',
+        titleEs:'MULTICINES MALL DEL RÍO',
+        titleEn:'MULTICINES MALL DEL RÍO',
+        descEs:'Construcción de 11 salas de cine en Guayaquil.',
+        descEn:'Construction of 11 cinema screens in Guayaquil.',
+        budgetLabelEs:'Monto ejecutado',
+        budgetLabelEn:'Executed budget',
+        budgetEs:'USD 3.513.834,94',
+        budgetEn:'USD 3,513,834.94'
+      }
+    },
+    {
+      id:'castillo',
+      periodo:'2022–2023',
+      nivelEs:'Nivel 4',
+      nivelEn:'Level 4',
+      empresaEs:'CASTILLO CONSTRUCCIONES',
+      empresaEn:'CASTILLO CONSTRUCCIONES',
+      cargoEs:'Residente de Obras – Planillador',
+      cargoEn:'Site Resident Engineer – Progress Billing',
+      respEs:[
+        'Control de avance de obra.',
+        'Coordinación de personal.',
+        'Elaboración de planillas.',
+        'Cálculo de cantidades de obra.'
+      ],
+      respEn:[
+        'Site progress control.',
+        'Crew coordination.',
+        'Preparation of progress payment sheets.',
+        'Quantity take-offs and calculations.'
+      ]
+    },
+    {
+      id:'avs',
+      periodo:'2023–2024',
+      nivelEs:'Nivel 5',
+      nivelEn:'Level 5',
+      empresaEs:'AVS INGENIERÍA',
+      empresaEn:'AVS INGENIERÍA',
+      cargoEs:'Inspector de Obra',
+      cargoEn:'Construction Inspector',
+      respEs:[
+        'Inspección de trabajos según planos.',
+        'Registro de avances.',
+        'Reporte de observaciones.'
+      ],
+      respEn:[
+        'Inspection of works according to drawings.',
+        'Progress tracking and logging.',
+        'Observation reporting.'
+      ],
+      project:{
+        kickerEs:'Proyecto',
+        kickerEn:'Project',
+        nameEs:'Proyecto Suzuki-SEDEMI.',
+        nameEn:'Suzuki-SEDEMI Project.'
+      }
+    },
+    {
+      id:'campana',
+      periodo:'2024–2025',
+      nivelEs:'Nivel 6',
+      nivelEn:'Level 6',
+      empresaEs:'GRUPO CAMPANA',
+      empresaEn:'GRUPO CAMPANA',
+      cargoEs:'Residente de Obras',
+      cargoEn:'Site Resident Engineer',
+      respEs:[
+        'Control diario de obra, personal y materiales.',
+        'Seguimiento de cronogramas.',
+        'Verificación de calidad y seguridad de los trabajos.'
+      ],
+      respEn:[
+        'Daily control of site operations, workforce, and materials.',
+        'Schedule tracking and monitoring.',
+        'Verification of work quality and safety.'
+      ]
+    },
+    {
+      id:'grupasa',
+      periodo:'2025–2026',
+      nivelEs:'Nivel 7',
+      nivelEn:'Level 7',
+      empresaEs:'GRUPASA GRUPO PAPELERO',
+      empresaEn:'GRUPASA GRUPO PAPELERO',
+      cargoEs:'Coordinador de Servicios Generales',
+      cargoEn:'General Services Coordinator',
+      respEs:[
+        'Coordinación de mantenimiento y servicios generales.',
+        'Supervisión de proveedores.',
+        'Atención de requerimientos de áreas internas.'
+      ],
+      respEn:[
+        'Coordination of maintenance and general services.',
+        'Supervision of suppliers and contractors.',
+        'Handling requests from internal departments.'
+      ]
+    },
+    {
+      id:'pronobis',
+      periodo:'2026–2027',
+      nivelEs:'Nivel 8',
+      nivelEn:'Level 8',
+      empresaEs:'PRONOBIS',
+      empresaEn:'PRONOBIS',
+      cargoEs:'Especialista de Postventa de Proyectos',
+      cargoEn:'Project After-Sales Specialist',
+      respEs:[
+        'Inspección y seguimiento de requerimientos de postventa.',
+        'Coordinación de reparaciones con contratistas y clientes.',
+        'Seguimiento de novedades técnicas y soluciones.'
+      ],
+      respEn:[
+        'Inspection and follow-up of after-sales requests.',
+        'Coordination of repairs with contractors and clients.',
+        'Tracking of technical issues and solutions.'
+      ]
+    }
+  ];
+
+  var SVG_CHEV='<svg class="exp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var SVG_UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  var SVG_STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>';
+  var SVG_BLDG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 11h1M14 11h1M9 15h1M14 15h1"/></svg>';
+
+  var openState={};
+  var mounted=false;
+  var lineEl=null;
+
+  function isEn(){return (document.documentElement.lang||'').indexOf('en')===0}
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderCard(item,en,isOpen){
+    var empresa=en?item.empresaEn:item.empresaEs;
+    var cargo=en?item.cargoEn:item.cargoEs;
+    var nivel=en?item.nivelEn:item.nivelEs;
+    var resp=en?item.respEn:item.respEs;
+    var btnId='exp-btn-'+item.id;
+    var panelId='exp-panel-'+item.id;
+    var ctaText=isOpen?(en?'Hide details':'Ocultar detalles'):(en?'View details':'Ver detalles');
+    var lessText=en?'Show less':'Ver menos';
+    var respTitle=en?'Responsibilities':'Responsabilidades';
+
+    var bodyHtml='';
+    if(resp&&resp.length){
+      bodyHtml+='<p class="exp-body-label">'+esc(respTitle)+'</p><ul class="exp-list">';
+      for(var j=0;j<resp.length;j++){
+        bodyHtml+='<li>'+esc(resp[j])+'</li>';
+      }
+      bodyHtml+='</ul>';
+    }
+    if(item.project){
+      bodyHtml+='<div class="exp-proj">'+
+        '<span class="exp-proj-icon">'+SVG_BLDG+'</span>'+
+        '<div class="exp-proj-meta">'+
+          '<span class="exp-proj-kicker">'+esc(en?item.project.kickerEn:item.project.kickerEs)+'</span>'+
+          '<span class="exp-proj-name">'+esc(en?item.project.nameEn:item.project.nameEs)+'</span>'+
+        '</div></div>';
+    }
+    if(item.featured){
+      var f=item.featured;
+      bodyHtml+='<div class="exp-featured">'+
+        '<span class="exp-feat-badge">'+SVG_STAR+' '+esc(en?f.badgeEn:f.badgeEs)+'</span>'+
+        '<h4 class="exp-feat-title">'+esc(en?f.titleEn:f.titleEs)+'</h4>'+
+        '<p class="exp-feat-desc">'+esc(en?f.descEn:f.descEs)+'</p>'+
+        '<div class="exp-budget">'+
+          '<span class="exp-budget-label">'+esc(en?f.budgetLabelEn:f.budgetLabelEs)+'</span>'+
+          '<span class="exp-budget-num">'+esc(en?f.budgetEn:f.budgetEs)+'</span>'+
+        '</div></div>';
+    }
+    bodyHtml+='<div class="exp-footer'+(resp&&resp.length?'':' no-list')+'">'+
+      '<button type="button" class="exp-less" data-exp-close="'+item.id+'" aria-controls="'+panelId+'">'+SVG_UP+'<span>'+esc(lessText)+'</span></button>'+
+    '</div>';
+
+    return '<button type="button" class="exp-toggle" id="'+btnId+'" data-exp-toggle="'+item.id+'" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="'+panelId+'">'+
+        '<span class="exp-top">'+
+          '<time>'+esc(item.periodo)+'</time>'+
+          '<span class="exp-level">'+esc(nivel)+'</span>'+
+        '</span>'+
+        '<h3>'+esc(empresa)+'</h3>'+
+        '<p class="exp-role">'+esc(cargo)+'</p>'+
+        '<span class="exp-cta"><span>'+esc(ctaText)+'</span>'+SVG_CHEV+'</span>'+
+      '</button>'+
+      '<div class="exp-panel" id="'+panelId+'" role="region" aria-labelledby="'+btnId+'">'+
+        '<div class="exp-panel-inner">'+
+          '<div class="exp-body">'+bodyHtml+'</div>'+
+        '</div>'+
+      '</div>';
+  }
+
+  function applyLang(){
+    if(!lineEl)return;
+    var en=isEn();
+    var steps=lineEl.querySelectorAll('li.step[data-exp-id]');
+    steps.forEach(function(li){
+      var id=li.getAttribute('data-exp-id');
+      var item=null;
+      for(var i=0;i<EXPERIENCIAS_DATA.length;i++){
+        if(EXPERIENCIAS_DATA[i].id===id){item=EXPERIENCIAS_DATA[i];break}
+      }
+      if(!item)return;
+      var card=li.querySelector('.entry.exp-card');
+      if(!card)return;
+      var isOpen=!!openState[id];
+      card.innerHTML=renderCard(item,en,isOpen);
+    });
+  }
+
+  function setExpanded(id,open,returnFocus){
+    openState[id]=open;
+    var li=lineEl&&lineEl.querySelector('li.step[data-exp-id="'+id+'"]');
+    if(!li)return;
+    li.classList.toggle('exp-open',open);
+    var btn=li.querySelector('.exp-toggle');
+    if(btn){
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      var en=isEn();
+      var lbl=btn.querySelector('.exp-cta > span');
+      if(lbl)lbl.textContent=open?(en?'Hide details':'Ocultar detalles'):(en?'View details':'Ver detalles');
+      if(returnFocus)btn.focus({preventScroll:true});
+    }
+    // Notify ScrollTrigger / Three.js floor measurements after transition
+    setTimeout(function(){
+      if(window.ScrollTrigger&&typeof window.ScrollTrigger.refresh==='function')window.ScrollTrigger.refresh();
+    },460);
+  }
+
+  function updateSpineNodes(){
+    if(!lineEl)return;
+    var threshold=window.innerHeight*0.64;
+    var steps=lineEl.querySelectorAll('li.step');
+    steps.forEach(function(li){
+      var node=li.querySelector('.node');
+      if(!node)return;
+      var r=node.getBoundingClientRect();
+      li.classList.toggle('exp-lit',r.top<threshold);
+    });
+  }
+
+  function upgradeTimeline(){
+    var line=document.querySelector('#trayectoria .line');
+    if(!line)return false;
+    var steps=line.querySelectorAll('li.step');
+    if(steps.length!==EXPERIENCIAS_DATA.length)return false;
+    if(mounted)return true;
+    mounted=true;
+    lineEl=line;
+
+    var en=isEn();
+    steps.forEach(function(li,i){
+      var item=EXPERIENCIAS_DATA[i];
+      li.setAttribute('data-exp-id',item.id);
+      li.classList.remove('aparece','oculto');
+      var entry=li.querySelector('.entry');
+      if(!entry)return;
+      entry.classList.add('exp-card');
+      entry.innerHTML=renderCard(item,en,false);
+    });
+
+    line.addEventListener('click',function(e){
+      var toggle=e.target&&e.target.closest&&e.target.closest('[data-exp-toggle]');
+      if(toggle){
+        var id=toggle.getAttribute('data-exp-toggle');
+        setExpanded(id,!openState[id],false);
+        return;
+      }
+      var closer=e.target&&e.target.closest&&e.target.closest('[data-exp-close]');
+      if(closer){
+        var cid=closer.getAttribute('data-exp-close');
+        setExpanded(cid,false,true);
+      }
+    });
+
+    // Progressive reveal on scroll (stays visible once revealed so expanded cards never vanish)
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(ent){
+          if(ent.isIntersecting){
+            ent.target.classList.add('exp-in');
+            io.unobserve(ent.target);
+          }
+        });
+      },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+      steps.forEach(function(li){io.observe(li)});
+    }else{
+      steps.forEach(function(li){li.classList.add('exp-in')});
+    }
+
+    // Light up diamond nodes as the glowing blue spine progresses
+    var tick=0;
+    addEventListener('scroll',function(){
+      if(tick)return;
+      tick=requestAnimationFrame(function(){tick=0;updateSpineNodes()});
+    },{passive:true});
+    addEventListener('resize',updateSpineNodes,{passive:true});
+    updateSpineNodes();
+
+    new MutationObserver(applyLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    return true;
+  }
+
+  var tries=0;
+  function init(){
+    if(upgradeTimeline())return;
+    if(++tries<40)setTimeout(init,200);
+  }
+  if(document.readyState==='complete')setTimeout(init,150);
+  else addEventListener('load',function(){setTimeout(init,150)});
 })();
 </script>
 </body>
