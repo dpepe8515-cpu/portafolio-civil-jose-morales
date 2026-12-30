@@ -23,8 +23,8 @@ if(resizeRaf)return;
 resizeRaf=requestAnimationFrame(function(){resizeRaf=0;recomputeAll()});
 },{passive:true});
 var IND_HTML='<div class="ind-in"><h2>Indicadores<br>profesionales</h2><div class="ind-card grande"><b>+6</b><span>años de experiencia laboral</span></div><div class="ind-card "><b>7</b><span>proyectos documentados</span></div><div class="ind-card "><b>9</b><span>etapas en la trayectoria, desde 2016</span></div><div class="ind-card "><b>11</b><span>salas de cine en Multicines Mall del Río</span></div><h3>Dominio por especialidad</h3><p>Autoevaluación en una escala de 1 a 4.</p><ul><li><span>Residencia de obra</span><span class="ind-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>4<small>/4</small></b></li><li><span>Planillaje</span><span class="ind-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3<small>/4</small></b></li><li><span>Inspección de obra</span><span class="ind-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3<small>/4</small></b></li><li><span>Postventa</span><span class="ind-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3<small>/4</small></b></li><li><span>Coordinación</span><span class="ind-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>3<small>/4</small></b></li></ul><h3>Capacidades técnicas</h3><div class="ind-card cap"><strong>Domina</strong><span>AutoCAD · SAP2000 · GEO5 · Panacea · Excel</span></div><div class="ind-card cap"><strong>Maneja</strong><span>CivilCAD · Project · SAP</span></div><div class="ind-card cap"><strong>Conoce</strong><span>ETABS</span></div><p>También: fiscalización y presupuestos de obra.</p></div>';
-var PROY_HTML='<article class="work"><div class="shot"><img alt="Imagen de Jardines de Parque Magno" style="object-position:75% 50%" src="/assets/img/work-jardines.543a4e74.webp" width="900" height="437" loading="lazy" decoding="async"></div><h3>Jardines de Parque Magno</h3><p><strong>Residente de postventas.</strong> Samborondón.</p></article><article class="work"><div class="shot"><img alt="Imagen de Áreas sociales, urbanización Paseo del Sol" style="object-position:50% 50%" src="/assets/img/work-paseo.5f534f3e.webp" width="496" height="403" loading="lazy" decoding="async"></div><h3>Áreas sociales, urbanización Paseo del Sol</h3><p><strong>Residente de obra.</strong> Chongón.</p></article><article class="work"><div class="shot"><img alt="Imagen de SFTower" style="object-position:50% 30%" src="/assets/img/work-sftower.44cb5a95.webp" width="552" height="670" loading="lazy" decoding="async"></div><h3>SFTower</h3><p><strong>Especialista de postventas y proyectos.</strong> </p></article><article class="work"><div class="shot"><img alt="Imagen de Torre Millenium" style="object-position:50% 50%" src="/assets/img/work-millenium.306d13bb.webp" width="600" height="400" loading="lazy" decoding="async"></div><h3>Torre Millenium</h3><p><strong>Ingeniero de proyectos.</strong> </p></article>';
-var HOB_HTML='<h2>Hobbies</h2><div class="hob-grid"><article class="hob"><img class="hob-art" alt="" src="/assets/img/hobby-folklore.10901a09.webp" width="560" height="316" loading="lazy" decoding="async"><h3>Canal de <span>folklore e historia</span></h3><a class="hob-qr" href="https://youtube.com/@pepegrilloelcazamitos?si=lb-aNmVt3DEI2CdV" target="_blank" rel="noopener noreferrer"><img alt="Código QR del canal de folklore e historia" src="/assets/img/hobby-folklore-qr.6fb87173.webp" width="312" height="312" loading="lazy" decoding="async"></a><p>Escanea el código o toca el botón</p><a class="hob-btn" href="https://youtube.com/@pepegrilloelcazamitos?si=lb-aNmVt3DEI2CdV" target="_blank" rel="noopener noreferrer">▶ Ver canal en YouTube ↗</a></article><article class="hob"><img class="hob-art" alt="" src="/assets/img/hobby-ing.b2808f96.webp" width="564" height="310" loading="lazy" decoding="async"><h3>Canal de <span>ingeniería</span></h3><a class="hob-qr" href="https://youtube.com/@josefranciscomoralespizco?si=O-bFITPrzdVcooYT" target="_blank" rel="noopener noreferrer"><img alt="Código QR del canal de ingeniería" src="/assets/img/hobby-ing-qr.f72c4133.webp" width="344" height="344" loading="lazy" decoding="async"></a><p>Escanea el código o toca el botón</p><a class="hob-btn" href="https://youtube.com/@josefranciscomoralespizco?si=O-bFITPrzdVcooYT" target="_blank" rel="noopener noreferrer">▶ Ver canal en YouTube ↗</a></article></div>';
+var PROY_HTML='<article class="work"><div class="shot"><img alt="Imagen de Jardines de Parque Magno" style="object-position:75% 50%" src="/assets/img/work-jardines.29f75537.webp" width="720" height="350" loading="lazy" decoding="async"></div><h3>Jardines de Parque Magno</h3><p><strong>Residente de postventas.</strong> Samborondón.</p></article><article class="work"><div class="shot"><img alt="Imagen de Áreas sociales, urbanización Paseo del Sol" style="object-position:50% 50%" src="/assets/img/work-paseo.07e18573.webp" width="496" height="403" loading="lazy" decoding="async"></div><h3>Áreas sociales, urbanización Paseo del Sol</h3><p><strong>Residente de obra.</strong> Chongón.</p></article><article class="work"><div class="shot"><img alt="Imagen de SFTower" style="object-position:50% 30%" src="/assets/img/work-sftower.618fdbf2.webp" width="552" height="670" loading="lazy" decoding="async"></div><h3>SFTower</h3><p><strong>Especialista de postventas y proyectos.</strong> </p></article><article class="work"><div class="shot"><img alt="Imagen de Torre Millenium" style="object-position:50% 50%" src="/assets/img/work-millenium.306d13bb.webp" width="600" height="400" loading="lazy" decoding="async"></div><h3>Torre Millenium</h3><p><strong>Ingeniero de proyectos.</strong> </p></article>';
+var HOB_HTML='<h2>Hobbies</h2><div class="hob-grid"><article class="hob"><img class="hob-art" alt="" src="/assets/img/hobby-folklore.c9339a8b.webp" width="500" height="282" loading="lazy" decoding="async"><h3>Canal de <span>folklore e historia</span></h3><a class="hob-qr" href="https://youtube.com/@pepegrilloelcazamitos?si=lb-aNmVt3DEI2CdV" target="_blank" rel="noopener noreferrer"><img alt="Código QR del canal de folklore e historia" src="/assets/img/hobby-folklore-qr.6fb87173.webp" width="312" height="312" loading="lazy" decoding="async"></a><p>Escanea el código o toca el botón</p><a class="hob-btn" href="https://youtube.com/@pepegrilloelcazamitos?si=lb-aNmVt3DEI2CdV" target="_blank" rel="noopener noreferrer">▶ Ver canal en YouTube ↗</a></article><article class="hob"><img class="hob-art" alt="" src="/assets/img/hobby-ing.f580a009.webp" width="500" height="275" loading="lazy" decoding="async"><h3>Canal de <span>ingeniería</span></h3><a class="hob-qr" href="https://youtube.com/@josefranciscomoralespizco?si=O-bFITPrzdVcooYT" target="_blank" rel="noopener noreferrer"><img alt="Código QR del canal de ingeniería" src="/assets/img/hobby-ing-qr.f72c4133.webp" width="344" height="344" loading="lazy" decoding="async"></a><p>Escanea el código o toca el botón</p><a class="hob-btn" href="https://youtube.com/@josefranciscomoralespizco?si=O-bFITPrzdVcooYT" target="_blank" rel="noopener noreferrer">▶ Ver canal en YouTube ↗</a></article></div>';
 var origScrollIntoView=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(o){
 if(o&&typeof o==='object'&&o.behavior==='smooth')o=Object.assign({},o,{behavior:'instant'});
@@ -40,23 +40,7 @@ for(var i=0;i<l.length;i++){
 if(!seenVista.has(l[i])){seenVista.add(l[i]);vista.observe(l[i])}
 }
 }
-function pintar(){
-var hs=document.querySelectorAll('h1,h2');
-var todo=[];
-for(var i=0;i<hs.length;i++){
-var h=hs[i];
-if(!h.classList.contains('t-azul')&&!h.classList.contains('t-marino'))todo.push(h);
-}
-if(!todo.length)return;
-var classes=[];
-for(var j=0;j<todo.length;j++){
-var c=getComputedStyle(todo[j]).color.match(/[\d.]+/g);
-classes.push(c?(.3*c[0]+.6*c[1]+.1*c[2]>128?'t-azul':'t-marino'):'');
-}
-for(var k=0;k<todo.length;k++){
-if(classes[k])todo[k].classList.add(classes[k]);
-}
-}
+function pintar(){}
 var lastArriba=null;
 var halfInnerH=window.innerHeight*0.6;
 var habTop=0,habBot=-1,lastEnHab=null;
@@ -266,26 +250,22 @@ videoEl.setAttribute('aria-label',en?'Presentation video':'Video de presentació
 }
 function mountVideo(){
 if(videoMounted)return true;
-var h=document.getElementById('inicio'),t=h&&h.querySelector('.hero-copy h1');
-if(!t||document.getElementById('vpres')){videoMounted=!!document.getElementById('vpres');return videoMounted}
-videoMounted=true;
-var c=document.createElement('div');
-c.id='vpres';
-c.innerHTML='<video src="presentacion.mp4" poster="/assets/img/video-poster.f150afd0.webp" preload="none" playsinline></video><button type="button"></button>';
-videoEl=c.firstChild;videoBtn=c.lastChild;
+var c=document.getElementById('vpres');
+if(!c)return false;
+var v=c.querySelector('video'),b=c.querySelector('button');
+if(!v||!b)return false;
+videoMounted=true;videoEl=v;videoBtn=b;
 syncVideoLang();
 function play(){videoEl.controls=true;var p=videoEl.play();if(p)p.catch(function(){videoBtn.hidden=false})}
 videoBtn.addEventListener('click',play);
 videoEl.addEventListener('click',function(){if(!videoEl.controls)play()});
 videoEl.addEventListener('play',function(){videoBtn.hidden=true});
 videoEl.addEventListener('ended',function(){videoEl.controls=false;videoEl.load();videoBtn.hidden=false});
-t.parentNode.insertBefore(c,t.nextSibling);
 if('IntersectionObserver' in window){
 new IntersectionObserver(function(e){
 if(!e[0].isIntersecting&&!videoEl.paused&&!document.fullscreenElement)videoEl.pause();
 },{threshold:.2}).observe(c);
 }
-scheduleRefresh(150);
 return true;
 }
 var CARTA_URL='/Carta-de-Motivacion-Jose-Francisco-Morales.pdf';
@@ -591,7 +571,7 @@ if(!cartaMounted)cartaMounted=mountCartaExtras();
 observePauseTargets();
 pintar();
 if(changed){
-scheduleRefresh(120);
+requestAnimationFrame(recomputeAll);
 if(lang==='en')requestAnimationFrame(applyI18n);
 }
 }
@@ -617,6 +597,6 @@ mountObs.observe(appRoot,{childList:true,subtree:true});
 tryMountAll();
 addEventListener('load',function(){
 tryMountAll();
-scheduleRefresh(250);
+requestAnimationFrame(recomputeAll);
 });
 })();
