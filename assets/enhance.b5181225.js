@@ -691,3 +691,217 @@ set(lang)})();
   if(document.readyState==='complete')setTimeout(onScroll,250);
   else addEventListener('load',function(){setTimeout(onScroll,250)});
 })();
+;
+(function(){
+  var STAGGER_MS=280;
+  var DONE_DELAY_MS=1300;
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var queue=[];
+  var queueTimer=null;
+  var tracked=[];
+  var observer=null;
+  var scrollBound=false;
+  var tick=0;
+
+  function markDone(work){
+    work.classList.add('proj-done');
+  }
+
+  function revealNow(work,instant){
+    if(work.dataset.projRevealed==='1')return;
+    work.dataset.projRevealed='1';
+    if(observer)observer.unobserve(work);
+    work.classList.add('proj-in');
+    if(instant){
+      work.classList.add('proj-done');
+    }else{
+      setTimeout(function(){markDone(work)},DONE_DELAY_MS);
+    }
+  }
+
+  function drainQueue(){
+    if(!queue.length){
+      queueTimer=null;
+      return;
+    }
+    var next=queue.shift();
+    if(next&&next.dataset.projRevealed!=='1'){
+      revealNow(next,false);
+    }
+    queueTimer=queue.length?setTimeout(drainQueue,STAGGER_MS):null;
+  }
+
+  function enqueue(items){
+    if(!items.length)return;
+    items.sort(function(a,b){
+      return (Number(a.dataset.projIdx)||0)-(Number(b.dataset.projIdx)||0);
+    });
+    for(var i=0;i<items.length;i++){
+      var el=items[i];
+      if(el.dataset.projRevealed==='1'||el.dataset.projQueued==='1')continue;
+      el.dataset.projQueued='1';
+      queue.push(el);
+    }
+    if(!queueTimer&&queue.length){
+      drainQueue();
+    }
+  }
+
+  function wrapShot(work){
+    var shot=work.querySelector('.shot');
+    if(!shot)return null;
+    if(shot.parentElement&&shot.parentElement.classList.contains('shot-stage')){
+      return shot.parentElement;
+    }
+    var stage=document.createElement('div');
+    stage.className='shot-stage';
+    shot.parentNode.insertBefore(stage,shot);
+    stage.appendChild(shot);
+    return stage;
+  }
+
+  function bindTilt(work,stage){
+    if(!canHover||reduced||work.dataset.projTilt==='1')return;
+    work.dataset.projTilt='1';
+    work.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      var r=stage.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      var nx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+      var ny=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+      var rx=((0.5-ny)*9).toFixed(2);
+      var ry=((nx-0.5)*11).toFixed(2);
+      stage.classList.add('is-tilting');
+      stage.style.setProperty('--rx',rx+'deg');
+      stage.style.setProperty('--ry',ry+'deg');
+      stage.style.setProperty('--mx',(nx*100).toFixed(1)+'%');
+      stage.style.setProperty('--my',(ny*100).toFixed(1)+'%');
+    });
+    work.addEventListener('pointerleave',function(){
+      stage.classList.remove('is-tilting');
+      stage.style.setProperty('--rx','0deg');
+      stage.style.setProperty('--ry','0deg');
+    });
+  }
+
+  function updateDepthAndSafety(){
+    var vh=window.innerHeight||800;
+    for(var i=0;i<tracked.length;i++){
+      var item=tracked[i];
+      var work=item.work;
+      var stage=item.stage;
+      if(!stage)continue;
+      var r=stage.getBoundingClientRect();
+      // Safety net: if user jumped past a card, ensure it never stays hidden
+      if(!reduced&&work.dataset.projRevealed!=='1'&&r.bottom<0){
+        revealNow(work,true);
+      }
+      // Also enqueue cards already clearly visible (handles anchor jumps / fast resize)
+      if(!reduced&&work.dataset.projRevealed!=='1'&&work.dataset.projQueued!=='1'&&r.top<vh*0.92&&r.bottom>0){
+        enqueue([work]);
+      }
+      // Scroll-linked subtle 3D parallax (works on both mobile and desktop)
+      if(!reduced&&r.bottom>-140&&r.top<vh+140){
+        var center=r.top+r.height*0.5;
+        var p=Math.max(-1,Math.min(1,(center-vh*0.5)/(vh*0.65)));
+        var py=(-p*8).toFixed(2);
+        var srx=(p*2.6).toFixed(2);
+        if(item.lastPy!==py){
+          item.lastPy=py;
+          stage.style.setProperty('--img-py',py+'px');
+        }
+        if(work.classList.contains('proj-done')&&item.lastRx!==srx){
+          item.lastRx=srx;
+          stage.style.setProperty('--scroll-rx',srx+'deg');
+        }
+      }
+    }
+  }
+
+  function onScroll(){
+    if(tick)return;
+    tick=requestAnimationFrame(function(){
+      tick=0;
+      updateDepthAndSafety();
+    });
+  }
+
+  function ensureObserver(){
+    if(observer||reduced||!('IntersectionObserver' in window))return;
+    observer=new IntersectionObserver(function(entries){
+      var batch=[];
+      for(var i=0;i<entries.length;i++){
+        var ent=entries[i];
+        if(ent.isIntersecting){
+          batch.push(ent.target);
+        }
+      }
+      if(batch.length)enqueue(batch);
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.12});
+  }
+
+  function scan(){
+    var sec=document.getElementById('proyectos');
+    if(!sec)return false;
+    var works=sec.querySelectorAll('.work');
+    if(!works.length)return false;
+    ensureObserver();
+    var immediate=[];
+    var vh=window.innerHeight||800;
+
+    for(var i=0;i<works.length;i++){
+      var work=works[i];
+      work.dataset.projIdx=String(i);
+      if(work.dataset.projInit==='1')continue;
+      work.dataset.projInit='1';
+      var stage=wrapShot(work);
+      if(!stage)continue;
+      work.classList.add('proj-anim');
+      bindTilt(work,stage);
+      tracked.push({work:work,stage:stage,lastPy:'',lastRx:''});
+
+      if(reduced||!observer){
+        revealNow(work,true);
+      }else{
+        var r=stage.getBoundingClientRect();
+        if(r.bottom<0){
+          revealNow(work,true);
+        }else if(r.top<vh*0.92&&r.bottom>0){
+          immediate.push(work);
+        }else{
+          observer.observe(work);
+        }
+      }
+    }
+
+    if(immediate.length)enqueue(immediate);
+    if(!scrollBound){
+      scrollBound=true;
+      addEventListener('scroll',onScroll,{passive:true});
+      addEventListener('resize',onScroll,{passive:true});
+    }
+    onScroll();
+    return !!(sec.querySelector('.gallery .work')&&sec.querySelector('.mas-proyectos .work'));
+  }
+
+  var tries=0;
+  function init(){
+    var done=scan();
+    if(!done&&++tries<80){
+      setTimeout(init,150);
+    }
+    var sec=document.getElementById('proyectos');
+    if(sec&&!sec.dataset.projMo&&'MutationObserver' in window){
+      sec.dataset.projMo='1';
+      new MutationObserver(function(){scan()}).observe(sec,{childList:true,subtree:true});
+    }
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){setTimeout(init,120)});
+  }else{
+    setTimeout(init,120);
+  }
+  addEventListener('load',function(){setTimeout(scan,250)});
+})();
